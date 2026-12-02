@@ -1,5 +1,6 @@
 from value import Value
 from nn import MLP
+import random
 
 def make_loss(net, x, t):
     output = net(x)
@@ -20,12 +21,12 @@ def total_loss(net):
 
 
 if __name__ == "__main__":
+    random.seed(0)
     net = MLP(3, [4, 4, 1])
     lr = 0.05
 
     for step in range(100):
         L = total_loss(net)
-        print(L.data)
         for p in net.parameters():
             p.grad = 0.0
         L.backward()

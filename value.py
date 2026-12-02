@@ -1,6 +1,6 @@
 """Scalar Value class for reverse-mode autodiff."""
 
-import math as math
+import math
 class Value:
     
     
@@ -9,6 +9,9 @@ class Value:
         self.grad = 0.0
         self._parents = parents
         self._backward = lambda: None   # default: do nothing
+
+    def __repr__(self):
+        return f"Value(data={self.data}, grad={self.grad})"
 
     def __add__(self,other):
         other = other if isinstance(other, Value) else Value(other)

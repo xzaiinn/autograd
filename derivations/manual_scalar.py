@@ -33,7 +33,7 @@ def num_grad(f, args, i, eps=1e-5):
     down[i] -= eps
     return (f(*up) - f(*down)) / (2 * eps)
 
-args = [0.5, 2.0, 0.1,-0.3, 1.7]            # w1, w2, x
+args = [0.5, 2.0, 0.1,-0.3, 1.7]            # w1, w2, b1, b2, x
 names = ["w1", "w2", "b1","b2", "x"]
 analytic = grads(*args)
 
